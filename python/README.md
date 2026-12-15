@@ -37,7 +37,7 @@ if not api_key:
 with CourtyardClient(api_key=api_key) as client:
     result_1 = client.recently_listed(limit=3)
     print(result_1)
-    result_2 = client.market_search(body={'q': 'Pikachu', 'page_size': 3})
+    result_2 = client.market_search(body={'q': 'Pikachu', 'page_size': 24})
     print(result_2)
 ```
 

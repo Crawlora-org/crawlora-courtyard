@@ -32,7 +32,7 @@ if (!apiKey) throw new Error("Set CRAWLORA_API_KEY before running this example."
 const client = new CourtyardClient({ apiKey });
 const result1 = await client.recentlyListed({ limit: 3 });
 console.log(result1);
-const result2 = await client.marketSearch({ body: {"q": "Pikachu", "page_size": 3} });
+const result2 = await client.marketSearch({ body: {"q": "Pikachu", "page_size": 24} });
 console.log(result2);
 ```
 

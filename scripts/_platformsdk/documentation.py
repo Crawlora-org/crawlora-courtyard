@@ -224,7 +224,7 @@ _PLATFORM_EXAMPLES = {
     ),
     "courtyard": (
         ("courtyard-recently-listed", {"limit": 3}),
-        ("courtyard-market-search", {"body": {"q": "Pikachu", "page_size": 3}}),
+        ("courtyard-market-search", {"body": {"q": "Pikachu", "page_size": 24}}),
     ),
     "cbssports": (
         ("cbssports-news", {}),

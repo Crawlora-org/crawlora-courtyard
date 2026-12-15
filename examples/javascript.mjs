@@ -6,5 +6,5 @@ const client = new CourtyardClient({ apiKey });
 
   const recentlyListed = await client.recentlyListed({ limit: 3 });
   console.log("recentlyListed", recentlyListed);
-  const marketSearch = await client.marketSearch({ body: {"q": "Pikachu", "page_size": 3} });
+  const marketSearch = await client.marketSearch({ body: {"q": "Pikachu", "page_size": 24} });
   console.log("marketSearch", marketSearch);

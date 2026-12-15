@@ -1,0 +1,45 @@
+{
+  "name": "crawlora/courtyard",
+  "description": "PHP client for Crawlora's hosted Courtyard API. Access collectible marketplace listings, offers, recent sales, vault activity, and price guides.",
+  "keywords": [
+    "crawlora",
+    "api-client",
+    "sdk",
+    "web-scraping",
+    "scraping-api",
+    "courtyard",
+    "courtyard-api",
+    "courtyard-scraper",
+    "courtyard-data",
+    "courtyard-collectible-marketplace-listings",
+    "courtyard-offers",
+    "courtyard-recent-sales",
+    "courtyard-vault-activity",
+    "courtyard-price-guides"
+  ],
+  "type": "library",
+  "license": "MIT",
+  "require": {
+    "php": ">=8.1",
+    "ext-curl": "*",
+    "ext-json": "*"
+  },
+  "autoload": {
+    "psr-4": {
+      "Crawlora\\Courtyard\\": "php/src/Crawlora/Courtyard/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Crawlora\\Courtyard\\Tests\\": "php/tests/"
+    }
+  },
+  "scripts": {
+    "test": "php php/tests/client_test.php"
+  },
+  "homepage": "https://crawlora.net/?utm_source=packagist&utm_medium=referral&utm_campaign=platform-clients&utm_content=courtyard-php-homepage",
+  "support": {
+    "source": "https://github.com/Crawlora-org/crawlora-courtyard",
+    "docs": "https://github.com/Crawlora-org/crawlora-courtyard/blob/main/php/README.md"
+  }
+}

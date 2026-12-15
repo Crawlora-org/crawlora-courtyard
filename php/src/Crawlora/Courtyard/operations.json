@@ -1,0 +1,1349 @@
+{
+  "platform": "courtyard",
+  "operationCount": 28,
+  "operationIds": [
+    "courtyard-activity",
+    "courtyard-asset",
+    "courtyard-asset-estimate",
+    "courtyard-asset-transactions",
+    "courtyard-collection-attributes",
+    "courtyard-event",
+    "courtyard-events",
+    "courtyard-leaderboard",
+    "courtyard-market",
+    "courtyard-market-facet-values",
+    "courtyard-market-search",
+    "courtyard-ownership",
+    "courtyard-pack",
+    "courtyard-pack-catalog",
+    "courtyard-pack-pulls",
+    "courtyard-pack-stock",
+    "courtyard-packs",
+    "courtyard-price-card",
+    "courtyard-price-categories",
+    "courtyard-price-category",
+    "courtyard-price-guide",
+    "courtyard-price-search",
+    "courtyard-price-set",
+    "courtyard-price-sets",
+    "courtyard-recent-pulls",
+    "courtyard-recently-listed",
+    "courtyard-transaction",
+    "courtyard-user"
+  ],
+  "methods": {
+    "asset": "courtyard-asset",
+    "asset_estimate": "courtyard-asset-estimate",
+    "asset_transactions": "courtyard-asset-transactions",
+    "ownership": "courtyard-ownership",
+    "collection_attributes": "courtyard-collection-attributes",
+    "events": "courtyard-events",
+    "event": "courtyard-event",
+    "leaderboard": "courtyard-leaderboard",
+    "market": "courtyard-market",
+    "activity": "courtyard-activity",
+    "market_facet_values": "courtyard-market-facet-values",
+    "recently_listed": "courtyard-recently-listed",
+    "market_search": "courtyard-market-search",
+    "transaction": "courtyard-transaction",
+    "packs": "courtyard-packs",
+    "pack_catalog": "courtyard-pack-catalog",
+    "pack": "courtyard-pack",
+    "pack_pulls": "courtyard-pack-pulls",
+    "pack_stock": "courtyard-pack-stock",
+    "price_guide": "courtyard-price-guide",
+    "price_card": "courtyard-price-card",
+    "price_categories": "courtyard-price-categories",
+    "price_category": "courtyard-price-category",
+    "price_search": "courtyard-price-search",
+    "price_set": "courtyard-price-set",
+    "price_sets": "courtyard-price-sets",
+    "recent_pulls": "courtyard-recent-pulls",
+    "user": "courtyard-user"
+  },
+  "operations": {
+    "courtyard-asset": {
+      "id": "courtyard-asset",
+      "method": "GET",
+      "path": "/courtyard/asset",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "proof_of_integrity",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "view",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "product",
+            "native"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "The 64-character hexadecimal proof from the asset URL",
+          "in": "query",
+          "name": "proof_of_integrity",
+          "required": true,
+          "type": "string",
+          "x-example": "6d101ebdead6cbe434ce2f18aab03a98205ba14b7e273c16a6753307d762d67b"
+        },
+        {
+          "description": "Product JSON-LD by default, or the native JSON asset record",
+          "enum": [
+            "product",
+            "native"
+          ],
+          "in": "query",
+          "name": "view",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "courtyard-asset-estimate": {
+      "id": "courtyard-asset-estimate",
+      "method": "GET",
+      "path": "/courtyard/asset/estimate",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "proof_of_integrity",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "64-character hexadecimal asset proof",
+          "in": "query",
+          "name": "proof_of_integrity",
+          "required": true,
+          "type": "string",
+          "x-example": "6d101ebdead6cbe434ce2f18aab03a98205ba14b7e273c16a6753307d762d67b"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "courtyard-asset-transactions": {
+      "id": "courtyard-asset-transactions",
+      "method": "GET",
+      "path": "/courtyard/asset/transactions",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "proof_of_integrity",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Native 32-byte hexadecimal asset proof",
+          "in": "query",
+          "name": "proof_of_integrity",
+          "required": true,
+          "type": "string",
+          "x-example": "dc5e3c4ed7962573f69ee1c7df913b22e0ec3809d73813af77216df0e6430a96"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "courtyard-ownership": {
+      "id": "courtyard-ownership",
+      "method": "GET",
+      "path": "/courtyard/assets/ownership",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "owner",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "wallet_type",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "internal",
+            "external",
+            "both"
+          ]
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Published Courtyard account UUID, username, or wallet address",
+          "in": "query",
+          "name": "owner",
+          "required": true,
+          "type": "string",
+          "x-example": "0x66DbFf2Ce099d19b4E8C5Dc8B254EC7aeAF5E642"
+        },
+        {
+          "description": "Wallet scope",
+          "enum": [
+            "internal",
+            "external",
+            "both"
+          ],
+          "in": "query",
+          "name": "wallet_type",
+          "type": "string"
+        },
+        {
+          "description": "Zero-based row offset",
+          "in": "query",
+          "minimum": 0,
+          "name": "offset",
+          "type": "integer"
+        },
+        {
+          "description": "Source row limit. Zero uses source behavior.",
+          "in": "query",
+          "minimum": 0,
+          "name": "limit",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "courtyard-collection-attributes": {
+      "id": "courtyard-collection-attributes",
+      "method": "GET",
+      "path": "/courtyard/collections/attributes",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "collection",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Exact collection name from a native asset, such as Graded Cards or Graded Coins",
+          "in": "query",
+          "name": "collection",
+          "required": true,
+          "type": "string",
+          "x-example": "Graded Cards"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "courtyard-events": {
+      "id": "courtyard-events",
+      "method": "GET",
+      "path": "/courtyard/events",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "courtyard-event": {
+      "id": "courtyard-event",
+      "method": "GET",
+      "path": "/courtyard/events/lookup",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "slug",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Published event slug",
+          "in": "query",
+          "name": "slug",
+          "required": true,
+          "type": "string",
+          "x-example": "pkmn-eeveelutions"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "courtyard-leaderboard": {
+      "id": "courtyard-leaderboard",
+      "method": "GET",
+      "path": "/courtyard/leaderboard",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "year",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "month",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Archive year, paired with month",
+          "in": "query",
+          "maximum": 9999,
+          "minimum": 1,
+          "name": "year",
+          "type": "integer"
+        },
+        {
+          "description": "Archive month, paired with year",
+          "in": "query",
+          "maximum": 12,
+          "minimum": 1,
+          "name": "month",
+          "type": "integer"
+        },
+        {
+          "description": "Entries to return, defaults to 100",
+          "in": "query",
+          "maximum": 1000,
+          "minimum": 1,
+          "name": "limit",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "courtyard-market": {
+      "id": "courtyard-market",
+      "method": "GET",
+      "path": "/courtyard/marketplace",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "courtyard-activity": {
+      "id": "courtyard-activity",
+      "method": "GET",
+      "path": "/courtyard/marketplace/activity",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "offset",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "tx_type",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "sale",
+            "mint",
+            "transfer"
+          ]
+        },
+        {
+          "name": "user",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "exclude_user",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Zero-based record offset",
+          "in": "query",
+          "minimum": 0,
+          "name": "offset",
+          "type": "integer"
+        },
+        {
+          "description": "Records per request. Defaults to 30",
+          "in": "query",
+          "maximum": 100,
+          "minimum": 0,
+          "name": "limit",
+          "type": "integer"
+        },
+        {
+          "description": "Transaction type. Omit for the source default feed",
+          "enum": [
+            "sale",
+            "mint",
+            "transfer"
+          ],
+          "in": "query",
+          "name": "tx_type",
+          "type": "string"
+        },
+        {
+          "description": "Public 0x-prefixed sender or recipient wallet to include",
+          "in": "query",
+          "name": "user",
+          "type": "string"
+        },
+        {
+          "description": "Public 0x-prefixed wallet address to exclude",
+          "in": "query",
+          "name": "exclude_user",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "courtyard-market-facet-values": {
+      "id": "courtyard-market-facet-values",
+      "method": "POST",
+      "path": "/courtyard/marketplace/facet-values",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": "body",
+      "bodyRequired": true,
+      "params": [
+        {
+          "description": "Facet selectors",
+          "in": "body",
+          "name": "body",
+          "required": true,
+          "schema": {
+            "$ref": "#/definitions/courtyard.MarketFacetValueOptions"
+          }
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "courtyard-recently-listed": {
+      "id": "courtyard-recently-listed",
+      "method": "GET",
+      "path": "/courtyard/marketplace/recently-listed",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Result limit. The source defaults to 15 for omitted or nonpositive values and caps results at 50.",
+          "in": "query",
+          "name": "limit",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "courtyard-market-search": {
+      "id": "courtyard-market-search",
+      "method": "POST",
+      "path": "/courtyard/marketplace/search",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": "body",
+      "bodyRequired": true,
+      "params": [
+        {
+          "description": "Marketplace selectors",
+          "in": "body",
+          "name": "body",
+          "required": true,
+          "schema": {
+            "$ref": "#/definitions/courtyard.MarketSearchOptions"
+          }
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "courtyard-transaction": {
+      "id": "courtyard-transaction",
+      "method": "GET",
+      "path": "/courtyard/marketplace/transactions/lookup",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "tx_hash",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Native 0x-prefixed 32-byte hexadecimal transaction hash",
+          "in": "query",
+          "name": "tx_hash",
+          "required": true,
+          "type": "string",
+          "x-example": "0xf49a672f8d1c22b1413f25636eeea2a541e884e4c0bc0e3d64f2d4635486b293"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "courtyard-packs": {
+      "id": "courtyard-packs",
+      "method": "GET",
+      "path": "/courtyard/packs",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "courtyard-pack-catalog": {
+      "id": "courtyard-pack-catalog",
+      "method": "GET",
+      "path": "/courtyard/packs/catalog",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "sort",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "pulls24h"
+          ]
+        },
+        {
+          "name": "view",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "card"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Order by pulls in the past 24 hours",
+          "enum": [
+            "pulls24h"
+          ],
+          "in": "query",
+          "name": "sort",
+          "type": "string"
+        },
+        {
+          "description": "Use the native card projection",
+          "enum": [
+            "card"
+          ],
+          "in": "query",
+          "name": "view",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "courtyard-pack": {
+      "id": "courtyard-pack",
+      "method": "GET",
+      "path": "/courtyard/packs/lookup",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "slug",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "view",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "product",
+            "native"
+          ]
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Vending-machine pack slug returned by the packs index",
+          "in": "query",
+          "name": "slug",
+          "required": true,
+          "type": "string",
+          "x-example": "500-coin-pack"
+        },
+        {
+          "description": "Product JSON-LD by default, or the native pack record",
+          "enum": [
+            "product",
+            "native"
+          ],
+          "in": "query",
+          "name": "view",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "courtyard-pack-pulls": {
+      "id": "courtyard-pack-pulls",
+      "method": "GET",
+      "path": "/courtyard/packs/pulls",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "slug",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Published vending-machine slug from the pack catalog",
+          "in": "query",
+          "name": "slug",
+          "required": true,
+          "type": "string",
+          "x-example": "500-coin-pack"
+        },
+        {
+          "description": "Positive result limit. Defaults to 20. Courtyard caps the response at 50.",
+          "in": "query",
+          "minimum": 1,
+          "name": "limit",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "courtyard-pack-stock": {
+      "id": "courtyard-pack-stock",
+      "method": "GET",
+      "path": "/courtyard/packs/stock",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "slug",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Published vending-machine slug",
+          "in": "query",
+          "name": "slug",
+          "required": true,
+          "type": "string",
+          "x-example": "500-coin-pack"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "courtyard-price-guide": {
+      "id": "courtyard-price-guide",
+      "method": "GET",
+      "path": "/courtyard/prices",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "courtyard-price-card": {
+      "id": "courtyard-price-card",
+      "method": "GET",
+      "path": "/courtyard/prices/card",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "category",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "set",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "card",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "grade",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Exact Price Guide category value",
+          "in": "query",
+          "name": "category",
+          "required": true,
+          "type": "string",
+          "x-example": "pokemon"
+        },
+        {
+          "description": "Exact Price Guide set value",
+          "in": "query",
+          "name": "set",
+          "required": true,
+          "type": "string",
+          "x-example": "charizard-vstar-vs-rayquaza-vmax-s0-japanese"
+        },
+        {
+          "description": "Exact card value from the set or search result link",
+          "in": "query",
+          "name": "card",
+          "required": true,
+          "type": "string",
+          "x-example": "2022-charizard-vstar-vs-rayquaza-vmax-s0-japanese-charizard-vstar-charizard"
+        },
+        {
+          "description": "Exact grade value from the card's grades list",
+          "in": "query",
+          "name": "grade",
+          "type": "string"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "courtyard-price-categories": {
+      "id": "courtyard-price-categories",
+      "method": "GET",
+      "path": "/courtyard/prices/categories",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "courtyard-price-category": {
+      "id": "courtyard-price-category",
+      "method": "GET",
+      "path": "/courtyard/prices/category",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "category",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "grader",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "sort",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "price_desc",
+            "price_asc"
+          ]
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Exact Price Guide category value",
+          "in": "query",
+          "name": "category",
+          "required": true,
+          "type": "string",
+          "x-example": "pokemon"
+        },
+        {
+          "description": "Exact grader value from this category page",
+          "in": "query",
+          "name": "grader",
+          "type": "string"
+        },
+        {
+          "description": "Price ordering. Omit for Most traded",
+          "enum": [
+            "price_desc",
+            "price_asc"
+          ],
+          "in": "query",
+          "name": "sort",
+          "type": "string"
+        },
+        {
+          "description": "Results page beginning at one",
+          "in": "query",
+          "name": "page",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "courtyard-price-search": {
+      "id": "courtyard-price-search",
+      "method": "GET",
+      "path": "/courtyard/prices/search",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "q",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "refine",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "category",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "grader",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "sort",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "relevance",
+            "sales_desc",
+            "price_desc",
+            "price_asc"
+          ]
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Card, set, or player search text, up to 100 characters",
+          "in": "query",
+          "name": "q",
+          "required": true,
+          "type": "string",
+          "x-example": "charizard"
+        },
+        {
+          "description": "Additional search text, up to 100 characters. Restarts at page one",
+          "in": "query",
+          "name": "refine",
+          "type": "string"
+        },
+        {
+          "description": "Exact Price Guide category value from courtyard-price-categories",
+          "in": "query",
+          "name": "category",
+          "type": "string"
+        },
+        {
+          "description": "Exact grader value from the graders list returned by this endpoint",
+          "in": "query",
+          "name": "grader",
+          "type": "string"
+        },
+        {
+          "description": "Price guide result ordering",
+          "enum": [
+            "relevance",
+            "sales_desc",
+            "price_desc",
+            "price_asc"
+          ],
+          "in": "query",
+          "name": "sort",
+          "type": "string"
+        },
+        {
+          "description": "Results page beginning at one",
+          "in": "query",
+          "name": "page",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "courtyard-price-set": {
+      "id": "courtyard-price-set",
+      "method": "GET",
+      "path": "/courtyard/prices/set",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "category",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "set",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "grader",
+          "in": "query",
+          "type": "string"
+        },
+        {
+          "name": "sort",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "value",
+            "traded"
+          ]
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Exact Price Guide category value",
+          "in": "query",
+          "name": "category",
+          "required": true,
+          "type": "string",
+          "x-example": "pokemon"
+        },
+        {
+          "description": "Exact set value from the category's set directory",
+          "in": "query",
+          "name": "set",
+          "required": true,
+          "type": "string",
+          "x-example": "charizard-vstar-vs-rayquaza-vmax-s0-japanese"
+        },
+        {
+          "description": "Exact grader value from this set page",
+          "in": "query",
+          "name": "grader",
+          "type": "string"
+        },
+        {
+          "description": "Set card ordering. Omit for card number",
+          "enum": [
+            "value",
+            "traded"
+          ],
+          "in": "query",
+          "name": "sort",
+          "type": "string"
+        },
+        {
+          "description": "Results page beginning at one",
+          "in": "query",
+          "name": "page",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "courtyard-price-sets": {
+      "id": "courtyard-price-sets",
+      "method": "GET",
+      "path": "/courtyard/prices/sets",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "category",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Exact Price Guide category value",
+          "in": "query",
+          "name": "category",
+          "required": true,
+          "type": "string",
+          "x-example": "pokemon"
+        },
+        {
+          "description": "Results page beginning at one",
+          "in": "query",
+          "name": "page",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "courtyard-recent-pulls": {
+      "id": "courtyard-recent-pulls",
+      "method": "GET",
+      "path": "/courtyard/pulls/recent",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "image_metadata",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "lqip"
+          ]
+        },
+        {
+          "name": "vending_machine_ids",
+          "in": "query",
+          "collectionFormat": "multi",
+          "type": "array"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Pull records to request. Omit for 25. Explicit values use native source behavior.",
+          "in": "query",
+          "name": "limit",
+          "type": "integer"
+        },
+        {
+          "description": "Optional low-quality image placeholder metadata",
+          "enum": [
+            "lqip"
+          ],
+          "in": "query",
+          "name": "image_metadata",
+          "type": "string"
+        },
+        {
+          "collectionFormat": "multi",
+          "description": "Repeat with exact pack IDs from courtyard-pack-catalog",
+          "in": "query",
+          "items": {
+            "type": "string"
+          },
+          "name": "vending_machine_ids",
+          "type": "array"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "courtyard-user": {
+      "id": "courtyard-user",
+      "method": "GET",
+      "path": "/courtyard/user",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "user",
+          "in": "query",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "wallet_type",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "internal",
+            "external",
+            "both"
+          ]
+        },
+        {
+          "name": "offset",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "limit",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Courtyard username (case-insensitive), account UUID, or 0x wallet address",
+          "in": "query",
+          "name": "user",
+          "required": true,
+          "type": "string",
+          "x-example": "cococards96"
+        },
+        {
+          "description": "Holdings wallet scope",
+          "enum": [
+            "internal",
+            "external",
+            "both"
+          ],
+          "in": "query",
+          "name": "wallet_type",
+          "type": "string"
+        },
+        {
+          "description": "Zero-based holdings row offset",
+          "in": "query",
+          "minimum": 0,
+          "name": "offset",
+          "type": "integer"
+        },
+        {
+          "description": "Holdings row limit. Zero uses source behavior.",
+          "in": "query",
+          "minimum": 0,
+          "name": "limit",
+          "type": "integer"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    }
+  }
+}

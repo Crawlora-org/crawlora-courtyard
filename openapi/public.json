@@ -1,0 +1,3138 @@
+{
+  "basePath": "/api/v1",
+  "definitions": {
+    "app.Response": {
+      "description": "The Response struct is used for wrapping the API response with a code, message, and data.",
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "description": "Data is the response data (can be any object or null)\n@example {\"id\": 1, \"name\": \"John Doe\"}"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    },
+    "courtyard.MarketCategoryGroup": {
+      "properties": {
+        "attribute": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "subcategories": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "courtyard.MarketFacetControl": {
+      "properties": {
+        "field": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "courtyard.MarketFacetValue": {
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "highlighted": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "courtyard.MarketFacetValueOptions": {
+      "properties": {
+        "facet": {
+          "type": "string"
+        },
+        "facets": {
+          "additionalProperties": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "type": "object"
+        },
+        "limit": {
+          "type": "integer"
+        },
+        "max_fmv_usd": {
+          "type": "number"
+        },
+        "max_price_usd": {
+          "type": "number"
+        },
+        "min_fmv_usd": {
+          "type": "number"
+        },
+        "min_price_usd": {
+          "type": "number"
+        },
+        "q": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "courtyard.MarketFacetValues": {
+      "properties": {
+        "exhaustive_facet_count": {
+          "type": "boolean"
+        },
+        "facet": {
+          "type": "string"
+        },
+        "index": {
+          "type": "string"
+        },
+        "limit": {
+          "type": "integer"
+        },
+        "query": {
+          "type": "string"
+        },
+        "scoped_facet_keys": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "values": {
+          "items": {
+            "$ref": "#/definitions/courtyard.MarketFacetValue"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "courtyard.MarketPage": {
+      "properties": {
+        "facets": {
+          "additionalProperties": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object"
+          },
+          "type": "object"
+        },
+        "facets_stats": {
+          "type": "object"
+        },
+        "hits": {
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "hits_per_page": {
+          "type": "integer"
+        },
+        "index": {
+          "type": "string"
+        },
+        "nb_hits": {
+          "type": "integer"
+        },
+        "nb_pages": {
+          "type": "integer"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "search_controls": {
+          "$ref": "#/definitions/courtyard.MarketSearchControls"
+        }
+      },
+      "type": "object"
+    },
+    "courtyard.MarketRangeControl": {
+      "properties": {
+        "field": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "lower_bound": {
+          "type": "string"
+        },
+        "preset_labels": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "upper_bound": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "courtyard.MarketSearchControls": {
+      "properties": {
+        "category_groups": {
+          "items": {
+            "$ref": "#/definitions/courtyard.MarketCategoryGroup"
+          },
+          "type": "array"
+        },
+        "collection_facet": {
+          "type": "string"
+        },
+        "default_listing_filter": {
+          "type": "string"
+        },
+        "default_page_size": {
+          "type": "integer"
+        },
+        "default_sort": {
+          "type": "string"
+        },
+        "facet_controls": {
+          "items": {
+            "$ref": "#/definitions/courtyard.MarketFacetControl"
+          },
+          "type": "array"
+        },
+        "facet_names": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "max_values_per_facet": {
+          "type": "integer"
+        },
+        "page_sizes": {
+          "items": {
+            "type": "integer"
+          },
+          "type": "array"
+        },
+        "range_controls": {
+          "items": {
+            "$ref": "#/definitions/courtyard.MarketRangeControl"
+          },
+          "type": "array"
+        },
+        "sealed_collections": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "sorts": {
+          "items": {
+            "$ref": "#/definitions/courtyard.MarketSortOption"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "courtyard.MarketSearchOptions": {
+      "properties": {
+        "facets": {
+          "additionalProperties": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "type": "object"
+        },
+        "max_fmv_usd": {
+          "type": "number"
+        },
+        "max_price_usd": {
+          "type": "number"
+        },
+        "min_fmv_usd": {
+          "type": "number"
+        },
+        "min_price_usd": {
+          "type": "number"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "page_size": {
+          "type": "integer"
+        },
+        "q": {
+          "type": "string"
+        },
+        "sort": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "courtyard.MarketSortOption": {
+      "properties": {
+        "direction": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "courtyard.PackEntry": {
+      "properties": {
+        "last_modified": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "courtyard.PriceCardFact": {
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "courtyard.PriceCardGrade": {
+      "properties": {
+        "accessible_label": {
+          "type": "string"
+        },
+        "href": {
+          "type": "string"
+        },
+        "selected": {
+          "type": "boolean"
+        },
+        "text": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "courtyard.PriceCardGradeCell": {
+      "properties": {
+        "images": {
+          "items": {
+            "$ref": "#/definitions/courtyard.PriceSearchImage"
+          },
+          "type": "array"
+        },
+        "links": {
+          "items": {
+            "$ref": "#/definitions/courtyard.PriceSearchLink"
+          },
+          "type": "array"
+        },
+        "text": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "courtyard.PriceCardGradeRow": {
+      "properties": {
+        "cells": {
+          "items": {
+            "$ref": "#/definitions/courtyard.PriceCardGradeCell"
+          },
+          "type": "array"
+        },
+        "grade": {
+          "type": "string"
+        },
+        "link": {
+          "$ref": "#/definitions/courtyard.PriceSearchLink"
+        },
+        "selected": {
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "courtyard.PriceCardGradeTable": {
+      "properties": {
+        "columns": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "heading": {
+          "type": "string"
+        },
+        "rows": {
+          "items": {
+            "$ref": "#/definitions/courtyard.PriceCardGradeRow"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "courtyard.PriceCardGraderGroup": {
+      "properties": {
+        "grade_values": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "label": {
+          "type": "string"
+        },
+        "selected": {
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "courtyard.PriceCardMethodology": {
+      "properties": {
+        "grade_summaries": {
+          "items": {
+            "$ref": "#/definitions/courtyard.PriceSearchCell"
+          },
+          "type": "array"
+        },
+        "grade_summary_heading": {
+          "type": "string"
+        },
+        "heading": {
+          "type": "string"
+        },
+        "paragraphs": {
+          "items": {
+            "$ref": "#/definitions/courtyard.PriceSearchCell"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "courtyard.PriceCardPage": {
+      "properties": {
+        "artwork": {
+          "items": {
+            "$ref": "#/definitions/courtyard.PriceSearchImage"
+          },
+          "type": "array"
+        },
+        "card": {
+          "type": "string"
+        },
+        "category": {
+          "type": "string"
+        },
+        "facts": {
+          "items": {
+            "$ref": "#/definitions/courtyard.PriceCardFact"
+          },
+          "type": "array"
+        },
+        "grade": {
+          "type": "string"
+        },
+        "grade_comparison": {
+          "type": "string"
+        },
+        "grade_table": {
+          "$ref": "#/definitions/courtyard.PriceCardGradeTable"
+        },
+        "grader_groups": {
+          "items": {
+            "$ref": "#/definitions/courtyard.PriceCardGraderGroup"
+          },
+          "type": "array"
+        },
+        "grades": {
+          "items": {
+            "$ref": "#/definitions/courtyard.PriceCardGrade"
+          },
+          "type": "array"
+        },
+        "heading": {
+          "type": "string"
+        },
+        "methodology": {
+          "$ref": "#/definitions/courtyard.PriceCardMethodology"
+        },
+        "price": {
+          "type": "string"
+        },
+        "price_change": {
+          "type": "string"
+        },
+        "related_cards": {
+          "items": {
+            "$ref": "#/definitions/courtyard.PriceSearchCell"
+          },
+          "type": "array"
+        },
+        "sales": {
+          "$ref": "#/definitions/courtyard.PriceCardSales"
+        },
+        "set": {
+          "type": "string"
+        },
+        "sources": {
+          "$ref": "#/definitions/courtyard.PriceSearchCell"
+        },
+        "statistics": {
+          "items": {
+            "$ref": "#/definitions/courtyard.PriceCardFact"
+          },
+          "type": "array"
+        },
+        "subtitle": {
+          "type": "string"
+        },
+        "valuation_label": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "courtyard.PriceCardSales": {
+      "properties": {
+        "columns": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "heading": {
+          "type": "string"
+        },
+        "more_text": {
+          "type": "string"
+        },
+        "rows": {
+          "items": {
+            "items": {
+              "$ref": "#/definitions/courtyard.PriceSearchCell"
+            },
+            "type": "array"
+          },
+          "type": "array"
+        },
+        "summary": {
+          "type": "string"
+        },
+        "total": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "courtyard.PriceCategories": {
+      "properties": {
+        "groups": {
+          "items": {
+            "$ref": "#/definitions/courtyard.PriceCategoryGroup"
+          },
+          "type": "array"
+        },
+        "heading": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "courtyard.PriceCategory": {
+      "properties": {
+        "count_label": {
+          "type": "string"
+        },
+        "display_count": {
+          "type": "string"
+        },
+        "href": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "courtyard.PriceCategoryGroup": {
+      "properties": {
+        "categories": {
+          "items": {
+            "$ref": "#/definitions/courtyard.PriceCategory"
+          },
+          "type": "array"
+        },
+        "href": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "courtyard.PriceGuideFeaturedCard": {
+      "properties": {
+        "images": {
+          "items": {
+            "$ref": "#/definitions/courtyard.PriceSearchImage"
+          },
+          "type": "array"
+        },
+        "label": {
+          "type": "string"
+        },
+        "links": {
+          "items": {
+            "$ref": "#/definitions/courtyard.PriceSearchLink"
+          },
+          "type": "array"
+        },
+        "text": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "courtyard.PriceGuideFeaturedGroup": {
+      "properties": {
+        "cards": {
+          "items": {
+            "$ref": "#/definitions/courtyard.PriceGuideFeaturedCard"
+          },
+          "type": "array"
+        },
+        "label": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "courtyard.PriceGuidePage": {
+      "properties": {
+        "category_directory": {
+          "$ref": "#/definitions/courtyard.PriceCategories"
+        },
+        "featured_groups": {
+          "items": {
+            "$ref": "#/definitions/courtyard.PriceGuideFeaturedGroup"
+          },
+          "type": "array"
+        },
+        "heading": {
+          "type": "string"
+        },
+        "intro": {
+          "type": "string"
+        },
+        "methodology": {
+          "items": {
+            "$ref": "#/definitions/courtyard.PriceSearchCell"
+          },
+          "type": "array"
+        },
+        "methodology_heading": {
+          "type": "string"
+        },
+        "most_traded": {
+          "items": {
+            "$ref": "#/definitions/courtyard.PriceGuideRank"
+          },
+          "type": "array"
+        },
+        "most_traded_heading": {
+          "type": "string"
+        },
+        "popular_sets": {
+          "items": {
+            "$ref": "#/definitions/courtyard.PriceGuidePopularSet"
+          },
+          "type": "array"
+        },
+        "popular_sets_heading": {
+          "type": "string"
+        },
+        "recent_sales": {
+          "items": {
+            "$ref": "#/definitions/courtyard.PriceGuideSale"
+          },
+          "type": "array"
+        },
+        "recent_sales_heading": {
+          "type": "string"
+        },
+        "search_max_length": {
+          "type": "integer"
+        },
+        "search_placeholder": {
+          "type": "string"
+        },
+        "suggested_searches": {
+          "items": {
+            "$ref": "#/definitions/courtyard.PriceSearchChoice"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "courtyard.PriceGuidePopularSet": {
+      "properties": {
+        "href": {
+          "type": "string"
+        },
+        "metadata": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "courtyard.PriceGuideRank": {
+      "properties": {
+        "change": {
+          "type": "string"
+        },
+        "change_label": {
+          "type": "string"
+        },
+        "grade": {
+          "type": "string"
+        },
+        "href": {
+          "type": "string"
+        },
+        "images": {
+          "items": {
+            "$ref": "#/definitions/courtyard.PriceSearchImage"
+          },
+          "type": "array"
+        },
+        "price": {
+          "type": "string"
+        },
+        "rank": {
+          "type": "integer"
+        },
+        "sales_label": {
+          "type": "string"
+        },
+        "stage_image": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "courtyard.PriceGuideSale": {
+      "properties": {
+        "date": {
+          "type": "string"
+        },
+        "date_label": {
+          "type": "string"
+        },
+        "grade": {
+          "type": "string"
+        },
+        "href": {
+          "type": "string"
+        },
+        "images": {
+          "items": {
+            "$ref": "#/definitions/courtyard.PriceSearchImage"
+          },
+          "type": "array"
+        },
+        "price": {
+          "type": "string"
+        },
+        "source": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "courtyard.PriceSearchCell": {
+      "properties": {
+        "images": {
+          "items": {
+            "$ref": "#/definitions/courtyard.PriceSearchImage"
+          },
+          "type": "array"
+        },
+        "links": {
+          "items": {
+            "$ref": "#/definitions/courtyard.PriceSearchLink"
+          },
+          "type": "array"
+        },
+        "text": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "courtyard.PriceSearchChoice": {
+      "properties": {
+        "href": {
+          "type": "string"
+        },
+        "selected": {
+          "type": "boolean"
+        },
+        "text": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "courtyard.PriceSearchImage": {
+      "properties": {
+        "alt": {
+          "type": "string"
+        },
+        "src": {
+          "type": "string"
+        },
+        "srcset": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "courtyard.PriceSearchLink": {
+      "properties": {
+        "href": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "courtyard.PriceSearchPage": {
+      "properties": {
+        "category": {
+          "type": "string"
+        },
+        "columns": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "currency": {
+          "type": "string"
+        },
+        "empty_text": {
+          "type": "string"
+        },
+        "graders": {
+          "items": {
+            "$ref": "#/definitions/courtyard.PriceSearchChoice"
+          },
+          "type": "array"
+        },
+        "heading": {
+          "type": "string"
+        },
+        "next": {
+          "$ref": "#/definitions/courtyard.PriceSearchLink"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "q": {
+          "type": "string"
+        },
+        "rows": {
+          "items": {
+            "items": {
+              "$ref": "#/definitions/courtyard.PriceSearchCell"
+            },
+            "type": "array"
+          },
+          "type": "array"
+        },
+        "sorts": {
+          "items": {
+            "$ref": "#/definitions/courtyard.PriceSearchChoice"
+          },
+          "type": "array"
+        },
+        "summary": {
+          "type": "string"
+        },
+        "total": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "courtyard.PriceSetDirectory": {
+      "properties": {
+        "category": {
+          "type": "string"
+        },
+        "currency": {
+          "type": "string"
+        },
+        "heading": {
+          "type": "string"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "pagination": {
+          "items": {
+            "$ref": "#/definitions/courtyard.PriceSearchChoice"
+          },
+          "type": "array"
+        },
+        "sets": {
+          "items": {
+            "$ref": "#/definitions/courtyard.PriceSetLink"
+          },
+          "type": "array"
+        },
+        "summary": {
+          "type": "string"
+        },
+        "total": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "courtyard.PriceSetLink": {
+      "properties": {
+        "card_count_label": {
+          "type": "string"
+        },
+        "href": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "courtyard.PriceSetPage": {
+      "properties": {
+        "category": {
+          "type": "string"
+        },
+        "category_label": {
+          "type": "string"
+        },
+        "columns": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "currency": {
+          "type": "string"
+        },
+        "empty_text": {
+          "type": "string"
+        },
+        "graders": {
+          "items": {
+            "$ref": "#/definitions/courtyard.PriceSearchChoice"
+          },
+          "type": "array"
+        },
+        "heading": {
+          "type": "string"
+        },
+        "next": {
+          "$ref": "#/definitions/courtyard.PriceSearchLink"
+        },
+        "page": {
+          "type": "integer"
+        },
+        "q": {
+          "type": "string"
+        },
+        "rows": {
+          "items": {
+            "items": {
+              "$ref": "#/definitions/courtyard.PriceSearchCell"
+            },
+            "type": "array"
+          },
+          "type": "array"
+        },
+        "set": {
+          "type": "string"
+        },
+        "set_directory": {
+          "$ref": "#/definitions/courtyard.PriceSearchLink"
+        },
+        "sorts": {
+          "items": {
+            "$ref": "#/definitions/courtyard.PriceSearchChoice"
+          },
+          "type": "array"
+        },
+        "summary": {
+          "type": "string"
+        },
+        "total": {
+          "type": "integer"
+        },
+        "total_value": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "courtyard.UserResponse": {
+      "properties": {
+        "holdings": {
+          "description": "Holdings is the /index/ownership page for the user's account\n({assets, total}), with each asset's attributes, pictures, owner and FMV\nestimate.",
+          "type": "object"
+        },
+        "lookup": {
+          "description": "Lookup is how the user value was read: username, user_id or wallet.",
+          "type": "string"
+        },
+        "profile": {
+          "description": "Profile is Courtyard's public user record (userId, username, wallets,\nsocialNetworks).",
+          "type": "object"
+        },
+        "user_id": {
+          "type": "string"
+        },
+        "username": {
+          "type": "string"
+        },
+        "wallet_record": {
+          "description": "WalletRecord is the wallet lookup record (userId, username, wallets,\nprofile), present when the user value was a wallet address.",
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "courtyard.sourceObject": {
+      "additionalProperties": {},
+      "type": "object"
+    }
+  },
+  "host": "api.crawlora.net",
+  "info": {
+    "contact": {
+      "email": "support@crawlora.net",
+      "name": "API Support",
+      "url": "https://crawlora.net"
+    },
+    "description": "Crawlora is a hosted web-data and SERP API: call documented REST endpoints and get normalized JSON instead of HTML to parse — across search/SERP, maps and local, e-commerce, app stores, social, media and finance. One API key; Crawlora runs the proxy rotation, headless browsers and parsing behind the scenes. Billed pay-on-success: charged only on a successful 2xx response, 1-10 credits per call, with a free tier of 2,000 credits per month and no card. A hosted MCP server (mcp.crawlora.net/mcp) exposes the same catalog as agent tools. Search endpoints accept `q` as a universal alias for whichever search-term parameter they document (`query`, `term`, `keyword`, or Amazon's `k`), so one parameter name works across the whole catalog; an explicitly supplied documented name always wins.",
+    "license": {
+      "name": "Crawlora Terms of Service",
+      "url": "https://crawlora.net/terms"
+    },
+    "termsOfService": "https://crawlora.net/terms",
+    "title": "Crawlora API",
+    "version": "1.2",
+    "x-logo": {
+      "altText": "Crawlora",
+      "backgroundColor": "#FFFFFF",
+      "url": "https://raw.githubusercontent.com/Crawlora-org/crawlora-mcp/main/assets/logo-400x400.png"
+    }
+  },
+  "paths": {
+    "/courtyard/asset": {
+      "get": {
+        "description": "Get one graded collectible by proof-of-integrity ID. Choose the Product JSON-LD view or the native asset record with attributes, FMV estimates, listings, and offers when available.",
+        "operationId": "courtyard-asset",
+        "parameters": [
+          {
+            "description": "The 64-character hexadecimal proof from the asset URL",
+            "in": "query",
+            "name": "proof_of_integrity",
+            "required": true,
+            "type": "string",
+            "x-example": "6d101ebdead6cbe434ce2f18aab03a98205ba14b7e273c16a6753307d762d67b"
+          },
+          {
+            "description": "Product JSON-LD by default, or the native JSON asset record",
+            "enum": [
+              "product",
+              "native"
+            ],
+            "in": "query",
+            "name": "view",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/courtyard.sourceObject"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Courtyard asset",
+        "tags": [
+          "courtyard"
+        ]
+      }
+    },
+    "/courtyard/asset/estimate": {
+      "get": {
+        "description": "Read the native value estimate and confidence for one asset using its hexadecimal proof ID.",
+        "operationId": "courtyard-asset-estimate",
+        "parameters": [
+          {
+            "description": "64-character hexadecimal asset proof",
+            "in": "query",
+            "name": "proof_of_integrity",
+            "required": true,
+            "type": "string",
+            "x-example": "6d101ebdead6cbe434ce2f18aab03a98205ba14b7e273c16a6753307d762d67b"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/courtyard.sourceObject"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get the value estimate for a Courtyard asset",
+        "tags": [
+          "courtyard"
+        ]
+      }
+    },
+    "/courtyard/asset/transactions": {
+      "get": {
+        "description": "List the source's public transactions for one asset proof. The response preserves the native order and explicit null for an unknown asset.",
+        "operationId": "courtyard-asset-transactions",
+        "parameters": [
+          {
+            "description": "Native 32-byte hexadecimal asset proof",
+            "in": "query",
+            "name": "proof_of_integrity",
+            "required": true,
+            "type": "string",
+            "x-example": "dc5e3c4ed7962573f69ee1c7df913b22e0ec3809d73813af77216df0e6430a96"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/courtyard.sourceObject"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get the public transactions for a Courtyard asset",
+        "tags": [
+          "courtyard"
+        ]
+      }
+    },
+    "/courtyard/assets/ownership": {
+      "get": {
+        "description": "List native assets for a published Courtyard account UUID, username, or wallet address. Filter by internal or external wallet and page using offset and limit.",
+        "operationId": "courtyard-ownership",
+        "parameters": [
+          {
+            "description": "Published Courtyard account UUID, username, or wallet address",
+            "in": "query",
+            "name": "owner",
+            "required": true,
+            "type": "string",
+            "x-example": "0x66DbFf2Ce099d19b4E8C5Dc8B254EC7aeAF5E642"
+          },
+          {
+            "description": "Wallet scope",
+            "enum": [
+              "internal",
+              "external",
+              "both"
+            ],
+            "in": "query",
+            "name": "wallet_type",
+            "type": "string"
+          },
+          {
+            "description": "Zero-based row offset",
+            "in": "query",
+            "minimum": 0,
+            "name": "offset",
+            "type": "integer"
+          },
+          {
+            "description": "Source row limit. Zero uses source behavior.",
+            "in": "query",
+            "minimum": 0,
+            "name": "limit",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/courtyard.sourceObject"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List an owner's public Courtyard assets",
+        "tags": [
+          "courtyard"
+        ]
+      }
+    },
+    "/courtyard/collections/attributes": {
+      "get": {
+        "description": "Get the native attribute catalog for a single collection, including published categories, grades, sets and collection-specific fields. Use the exact collection name from the native asset response. The response uses that name as its top-level key and preserves the source value arrays.",
+        "operationId": "courtyard-collection-attributes",
+        "parameters": [
+          {
+            "description": "Exact collection name from a native asset, such as Graded Cards or Graded Coins",
+            "in": "query",
+            "name": "collection",
+            "required": true,
+            "type": "string",
+            "x-example": "Graded Cards"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/courtyard.sourceObject"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Courtyard collection's attribute values",
+        "tags": [
+          "courtyard"
+        ]
+      }
+    },
+    "/courtyard/events": {
+      "get": {
+        "description": "List the events published by Courtyard. The directory includes each event’s type, status, slug, schedule, and prize data when available. Use a slug with courtyard_event.",
+        "operationId": "courtyard-events",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/courtyard.sourceObject"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List public Courtyard events",
+        "tags": [
+          "courtyard"
+        ]
+      }
+    },
+    "/courtyard/events/lookup": {
+      "get": {
+        "description": "Get the native record for a published event. Use a slug from courtyard_events. The response preserves prize tags for raffles and bounty data for hunts when available.",
+        "operationId": "courtyard-event",
+        "parameters": [
+          {
+            "description": "Published event slug",
+            "in": "query",
+            "name": "slug",
+            "required": true,
+            "type": "string",
+            "x-example": "pkmn-eeveelutions"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/courtyard.sourceObject"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a public Courtyard event",
+        "tags": [
+          "courtyard"
+        ]
+      }
+    },
+    "/courtyard/leaderboard": {
+      "get": {
+        "description": "Get the current points leaderboard or a published monthly archive. Supply year and month together for an archive. Use limit to choose up to 1,000 entries. Returns the source ranks, user IDs, balances, and total.",
+        "operationId": "courtyard-leaderboard",
+        "parameters": [
+          {
+            "description": "Archive year, paired with month",
+            "in": "query",
+            "maximum": 9999,
+            "minimum": 1,
+            "name": "year",
+            "type": "integer"
+          },
+          {
+            "description": "Archive month, paired with year",
+            "in": "query",
+            "maximum": 12,
+            "minimum": 1,
+            "name": "month",
+            "type": "integer"
+          },
+          {
+            "description": "Entries to return, defaults to 100",
+            "in": "query",
+            "maximum": 1000,
+            "minimum": 1,
+            "name": "limit",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/courtyard.sourceObject"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get the Courtyard points leaderboard",
+        "tags": [
+          "courtyard"
+        ]
+      }
+    },
+    "/courtyard/marketplace": {
+      "get": {
+        "description": "Get the default marketplace listing page with public asset proofs, exact category and other available facet labels, counts and numeric ranges. Read search_controls for marketplace sorts, page sizes, facet names and price range inputs. Use the returned proofs for asset details.",
+        "operationId": "courtyard-market",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/courtyard.MarketPage"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get the Courtyard marketplace snapshot",
+        "tags": [
+          "courtyard"
+        ]
+      }
+    },
+    "/courtyard/marketplace/activity": {
+      "get": {
+        "description": "List public transactions with native asset IDs, chain, payments, and wallet addresses. Filter by transaction type and include or exclude transactions involving a public wallet.",
+        "operationId": "courtyard-activity",
+        "parameters": [
+          {
+            "description": "Zero-based record offset",
+            "in": "query",
+            "minimum": 0,
+            "name": "offset",
+            "type": "integer"
+          },
+          {
+            "description": "Records per request. Defaults to 30",
+            "in": "query",
+            "maximum": 100,
+            "minimum": 0,
+            "name": "limit",
+            "type": "integer"
+          },
+          {
+            "description": "Transaction type. Omit for the source default feed",
+            "enum": [
+              "sale",
+              "mint",
+              "transfer"
+            ],
+            "in": "query",
+            "name": "tx_type",
+            "type": "string"
+          },
+          {
+            "description": "Public 0x-prefixed sender or recipient wallet to include",
+            "in": "query",
+            "name": "user",
+            "type": "string"
+          },
+          {
+            "description": "Public 0x-prefixed wallet address to exclude",
+            "in": "query",
+            "name": "exclude_user",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/courtyard.sourceObject"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List public Courtyard transactions",
+        "tags": [
+          "courtyard"
+        ]
+      }
+    },
+    "/courtyard/marketplace/facet-values": {
+      "post": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Enumerate exact labels for one marketplace facet without the label cap on a listing response. Optional filters scope the returned counts. Use search_controls.facet_names from courtyard-market for the accepted facets.",
+        "operationId": "courtyard-market-facet-values",
+        "parameters": [
+          {
+            "description": "Facet selectors",
+            "in": "body",
+            "name": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/courtyard.MarketFacetValueOptions"
+            }
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/courtyard.MarketFacetValues"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Discover Courtyard marketplace facet values",
+        "tags": [
+          "courtyard"
+        ]
+      }
+    },
+    "/courtyard/marketplace/recently-listed": {
+      "get": {
+        "description": "Get the native recent-listings feed with asset proofs, listing and offer data, image fields, and the reported total.",
+        "operationId": "courtyard-recently-listed",
+        "parameters": [
+          {
+            "description": "Result limit. The source defaults to 15 for omitted or nonpositive values and caps results at 50.",
+            "in": "query",
+            "name": "limit",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/courtyard.sourceObject"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List recently listed Courtyard assets",
+        "tags": [
+          "courtyard"
+        ]
+      }
+    },
+    "/courtyard/marketplace/search": {
+      "post": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Read marketplace listings with the source's searchable facets, buy-now price and fair market value ranges, sort, and pagination. Use courtyard-market to discover exact category labels. Filtered searches return facets and numeric ranges for their selection.",
+        "operationId": "courtyard-market-search",
+        "parameters": [
+          {
+            "description": "Marketplace selectors",
+            "in": "body",
+            "name": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/courtyard.MarketSearchOptions"
+            }
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/courtyard.MarketPage"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Search Courtyard marketplace listings",
+        "tags": [
+          "courtyard"
+        ]
+      }
+    },
+    "/courtyard/marketplace/transactions/lookup": {
+      "get": {
+        "description": "Return every native record associated with the supplied public transaction hash.",
+        "operationId": "courtyard-transaction",
+        "parameters": [
+          {
+            "description": "Native 0x-prefixed 32-byte hexadecimal transaction hash",
+            "in": "query",
+            "name": "tx_hash",
+            "required": true,
+            "type": "string",
+            "x-example": "0xf49a672f8d1c22b1413f25636eeea2a541e884e4c0bc0e3d64f2d4635486b293"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/courtyard.sourceObject"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Look up Courtyard marketplace records by transaction hash",
+        "tags": [
+          "courtyard"
+        ]
+      }
+    },
+    "/courtyard/packs": {
+      "get": {
+        "description": "List the pack slugs and URLs published in the Courtyard sitemap. Use a returned slug to fetch the Product record and current offer through courtyard_pack.",
+        "operationId": "courtyard-packs",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "items": {
+                        "$ref": "#/definitions/courtyard.PackEntry"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List Courtyard vending-machine packs",
+        "tags": [
+          "courtyard"
+        ]
+      }
+    },
+    "/courtyard/packs/catalog": {
+      "get": {
+        "description": "List the native vending-machine catalog with category, tier, stock, odds, and sale details. Use sort=pulls24h to order by 24-hour pulls or view=card for the source card projection.",
+        "operationId": "courtyard-pack-catalog",
+        "parameters": [
+          {
+            "description": "Order by pulls in the past 24 hours",
+            "enum": [
+              "pulls24h"
+            ],
+            "in": "query",
+            "name": "sort",
+            "type": "string"
+          },
+          {
+            "description": "Use the native card projection",
+            "enum": [
+              "card"
+            ],
+            "in": "query",
+            "name": "view",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/courtyard.sourceObject"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List the live Courtyard pack catalog",
+        "tags": [
+          "courtyard"
+        ]
+      }
+    },
+    "/courtyard/packs/lookup": {
+      "get": {
+        "description": "Get the published Product record for one pack or select the native pack record with stock, sale details, odds, and inventory when available.",
+        "operationId": "courtyard-pack",
+        "parameters": [
+          {
+            "description": "Vending-machine pack slug returned by the packs index",
+            "in": "query",
+            "name": "slug",
+            "required": true,
+            "type": "string",
+            "x-example": "500-coin-pack"
+          },
+          {
+            "description": "Product JSON-LD by default, or the native pack record",
+            "enum": [
+              "product",
+              "native"
+            ],
+            "in": "query",
+            "name": "view",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/courtyard.sourceObject"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Courtyard vending-machine pack",
+        "tags": [
+          "courtyard"
+        ]
+      }
+    },
+    "/courtyard/packs/pulls": {
+      "get": {
+        "description": "Read one published pack's live pull feed with asset proofs, reveal state, media, pullers, and value estimates. Unknown pack IDs return an empty feed.",
+        "operationId": "courtyard-pack-pulls",
+        "parameters": [
+          {
+            "description": "Published vending-machine slug from the pack catalog",
+            "in": "query",
+            "name": "slug",
+            "required": true,
+            "type": "string",
+            "x-example": "500-coin-pack"
+          },
+          {
+            "description": "Positive result limit. Defaults to 20. Courtyard caps the response at 50.",
+            "in": "query",
+            "minimum": 1,
+            "name": "limit",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/courtyard.sourceObject"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List live pulls for one Courtyard pack",
+        "tags": [
+          "courtyard"
+        ]
+      }
+    },
+    "/courtyard/packs/stock": {
+      "get": {
+        "description": "Get the source stock flags for a published pack. Use a vending-machine slug from courtyard_pack_catalog or courtyard_packs.",
+        "operationId": "courtyard-pack-stock",
+        "parameters": [
+          {
+            "description": "Published vending-machine slug",
+            "in": "query",
+            "name": "slug",
+            "required": true,
+            "type": "string",
+            "x-example": "500-coin-pack"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/courtyard.sourceObject"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get stock for a Courtyard pack",
+        "tags": [
+          "courtyard"
+        ]
+      }
+    },
+    "/courtyard/prices": {
+      "get": {
+        "description": "Read the public Price Guide homepage, including recent sales, most-traded cards, popular sets, search suggestions, category groups and the pricing methodology.",
+        "operationId": "courtyard-price-guide",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/courtyard.PriceGuidePage"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get the Courtyard Price Guide overview",
+        "tags": [
+          "courtyard"
+        ]
+      }
+    },
+    "/courtyard/prices/card": {
+      "get": {
+        "description": "Get a card's selected-grade valuation, grader groups, grade choices, facts, and signed-out sales preview. Use values from its Price Guide card URL.",
+        "operationId": "courtyard-price-card",
+        "parameters": [
+          {
+            "description": "Exact Price Guide category value",
+            "in": "query",
+            "name": "category",
+            "required": true,
+            "type": "string",
+            "x-example": "pokemon"
+          },
+          {
+            "description": "Exact Price Guide set value",
+            "in": "query",
+            "name": "set",
+            "required": true,
+            "type": "string",
+            "x-example": "charizard-vstar-vs-rayquaza-vmax-s0-japanese"
+          },
+          {
+            "description": "Exact card value from the set or search result link",
+            "in": "query",
+            "name": "card",
+            "required": true,
+            "type": "string",
+            "x-example": "2022-charizard-vstar-vs-rayquaza-vmax-s0-japanese-charizard-vstar-charizard"
+          },
+          {
+            "description": "Exact grade value from the card's grades list",
+            "in": "query",
+            "name": "grade",
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/courtyard.PriceCardPage"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a Courtyard card's public pricing preview",
+        "tags": [
+          "courtyard"
+        ]
+      }
+    },
+    "/courtyard/prices/categories": {
+      "get": {
+        "description": "List the source category groups, exact category values, public links and published counts. Use the values when searching or browsing the Price Guide.",
+        "operationId": "courtyard-price-categories",
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/courtyard.PriceCategories"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Discover Courtyard Price Guide categories",
+        "tags": [
+          "courtyard"
+        ]
+      }
+    },
+    "/courtyard/prices/category": {
+      "get": {
+        "description": "Get the native category pricing table, available grader and sort controls, and its continuation link. Discover category values with courtyard-price-categories.",
+        "operationId": "courtyard-price-category",
+        "parameters": [
+          {
+            "description": "Exact Price Guide category value",
+            "in": "query",
+            "name": "category",
+            "required": true,
+            "type": "string",
+            "x-example": "pokemon"
+          },
+          {
+            "description": "Exact grader value from this category page",
+            "in": "query",
+            "name": "grader",
+            "type": "string"
+          },
+          {
+            "description": "Price ordering. Omit for Most traded",
+            "enum": [
+              "price_desc",
+              "price_asc"
+            ],
+            "in": "query",
+            "name": "sort",
+            "type": "string"
+          },
+          {
+            "description": "Results page beginning at one",
+            "in": "query",
+            "name": "page",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/courtyard.PriceSearchPage"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Browse a Courtyard Price Guide category",
+        "tags": [
+          "courtyard"
+        ]
+      }
+    },
+    "/courtyard/prices/search": {
+      "get": {
+        "description": "Search the public card price guide. Preserve its visible rows, grade and price columns, card and set links, grader choices, and continuation link. Refine adds terms to the search, and grader selects the price columns.",
+        "operationId": "courtyard-price-search",
+        "parameters": [
+          {
+            "description": "Card, set, or player search text, up to 100 characters",
+            "in": "query",
+            "name": "q",
+            "required": true,
+            "type": "string",
+            "x-example": "charizard"
+          },
+          {
+            "description": "Additional search text, up to 100 characters. Restarts at page one",
+            "in": "query",
+            "name": "refine",
+            "type": "string"
+          },
+          {
+            "description": "Exact Price Guide category value from courtyard-price-categories",
+            "in": "query",
+            "name": "category",
+            "type": "string"
+          },
+          {
+            "description": "Exact grader value from the graders list returned by this endpoint",
+            "in": "query",
+            "name": "grader",
+            "type": "string"
+          },
+          {
+            "description": "Price guide result ordering",
+            "enum": [
+              "relevance",
+              "sales_desc",
+              "price_desc",
+              "price_asc"
+            ],
+            "in": "query",
+            "name": "sort",
+            "type": "string"
+          },
+          {
+            "description": "Results page beginning at one",
+            "in": "query",
+            "name": "page",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/courtyard.PriceSearchPage"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Search the Courtyard Price Guide",
+        "tags": [
+          "courtyard"
+        ]
+      }
+    },
+    "/courtyard/prices/set": {
+      "get": {
+        "description": "Get a set's pricing table, grader and sort controls, set value label and continuation. Discover the set value with courtyard-price-sets.",
+        "operationId": "courtyard-price-set",
+        "parameters": [
+          {
+            "description": "Exact Price Guide category value",
+            "in": "query",
+            "name": "category",
+            "required": true,
+            "type": "string",
+            "x-example": "pokemon"
+          },
+          {
+            "description": "Exact set value from the category's set directory",
+            "in": "query",
+            "name": "set",
+            "required": true,
+            "type": "string",
+            "x-example": "charizard-vstar-vs-rayquaza-vmax-s0-japanese"
+          },
+          {
+            "description": "Exact grader value from this set page",
+            "in": "query",
+            "name": "grader",
+            "type": "string"
+          },
+          {
+            "description": "Set card ordering. Omit for card number",
+            "enum": [
+              "value",
+              "traded"
+            ],
+            "in": "query",
+            "name": "sort",
+            "type": "string"
+          },
+          {
+            "description": "Results page beginning at one",
+            "in": "query",
+            "name": "page",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/courtyard.PriceSetPage"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Browse a Courtyard Price Guide set",
+        "tags": [
+          "courtyard"
+        ]
+      }
+    },
+    "/courtyard/prices/sets": {
+      "get": {
+        "description": "List published set values, original card-count labels and the native pagination controls for a Price Guide category.",
+        "operationId": "courtyard-price-sets",
+        "parameters": [
+          {
+            "description": "Exact Price Guide category value",
+            "in": "query",
+            "name": "category",
+            "required": true,
+            "type": "string",
+            "x-example": "pokemon"
+          },
+          {
+            "description": "Results page beginning at one",
+            "in": "query",
+            "name": "page",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/courtyard.PriceSetDirectory"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Discover Courtyard Price Guide sets",
+        "tags": [
+          "courtyard"
+        ]
+      }
+    },
+    "/courtyard/pulls/recent": {
+      "get": {
+        "description": "List recent pull assets with optional vending machine IDs from the pack catalog. Preserves the source total and asset fields.",
+        "operationId": "courtyard-recent-pulls",
+        "parameters": [
+          {
+            "description": "Pull records to request. Omit for 25. Explicit values use native source behavior.",
+            "in": "query",
+            "name": "limit",
+            "type": "integer"
+          },
+          {
+            "description": "Optional low-quality image placeholder metadata",
+            "enum": [
+              "lqip"
+            ],
+            "in": "query",
+            "name": "image_metadata",
+            "type": "string"
+          },
+          {
+            "collectionFormat": "multi",
+            "description": "Repeat with exact pack IDs from courtyard-pack-catalog",
+            "in": "query",
+            "items": {
+              "type": "string"
+            },
+            "name": "vending_machine_ids",
+            "type": "array"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/courtyard.sourceObject"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List recent public Courtyard pulls",
+        "tags": [
+          "courtyard"
+        ]
+      }
+    },
+    "/courtyard/user": {
+      "get": {
+        "description": "Get a Courtyard collector by username, account UUID or 0x wallet address: the public profile Courtyard publishes (user ID, username, wallets and linked social networks) and one page of the graded collectibles vaulted in that account, with each asset's attributes, pictures, owner and FMV estimate. Filter the holdings by internal or external wallet and page them with offset and limit.",
+        "operationId": "courtyard-user",
+        "parameters": [
+          {
+            "description": "Courtyard username (case-insensitive), account UUID, or 0x wallet address",
+            "in": "query",
+            "name": "user",
+            "required": true,
+            "type": "string",
+            "x-example": "cococards96"
+          },
+          {
+            "description": "Holdings wallet scope",
+            "enum": [
+              "internal",
+              "external",
+              "both"
+            ],
+            "in": "query",
+            "name": "wallet_type",
+            "type": "string"
+          },
+          {
+            "description": "Zero-based holdings row offset",
+            "in": "query",
+            "minimum": 0,
+            "name": "offset",
+            "type": "integer"
+          },
+          {
+            "description": "Holdings row limit. Zero uses source behavior.",
+            "in": "query",
+            "minimum": 0,
+            "name": "limit",
+            "type": "integer"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/courtyard.UserResponse"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a public Courtyard collector profile and vaulted holdings",
+        "tags": [
+          "courtyard"
+        ]
+      }
+    }
+  },
+  "schemes": [
+    "https"
+  ],
+  "securityDefinitions": {
+    "ApiKeyAuth": {
+      "in": "header",
+      "name": "x-api-key",
+      "type": "apiKey"
+    }
+  },
+  "swagger": "2.0",
+  "tags": [
+    {
+      "name": "courtyard"
+    }
+  ]
+}
